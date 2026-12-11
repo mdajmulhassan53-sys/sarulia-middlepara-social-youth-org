@@ -30,6 +30,8 @@ jobs:
       - name: Add download package to build
         run: mv public-download.zip dist/সারুলিয়া-মধ্যপাড়া-অ্যাপ.zip
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
