@@ -23,6 +23,7 @@ import {
   HeartHandshake,
   Dumbbell,
   ShieldAlert,
+  Download,
 } from 'lucide-react'
 import './App.css'
 
@@ -70,6 +71,16 @@ function App() {
   const [maritalStatus, setMaritalStatus] = useState('সব')
   const [mobileNav, setMobileNav] = useState(false)
   const [profileMember, setProfileMember] = useState(null)
+  const [installPrompt, setInstallPrompt] = useState(null)
+
+  useEffect(() => {
+    const handleInstallPrompt = (event) => {
+      event.preventDefault()
+      setInstallPrompt(event)
+    }
+    window.addEventListener('beforeinstallprompt', handleInstallPrompt)
+    return () => window.removeEventListener('beforeinstallprompt', handleInstallPrompt)
+  }, [])
 
   useEffect(() => localStorage.setItem('gram-members', JSON.stringify(members)), [members])
   useEffect(() => localStorage.setItem('gram-teams', JSON.stringify(teams)), [teams])
@@ -143,6 +154,16 @@ function App() {
           </div>
           <div className="top-actions">
             <button className="icon-button" aria-label="Notifications"><Bell size={19} /><span /></button>
+            {installPrompt && (
+              <button
+                className="login-button install-button"
+                onClick={async () => {
+                  installPrompt.prompt()
+                  await installPrompt.userChoice
+                  setInstallPrompt(null)
+                }}
+              ><Download size={16} />অ্যাপ ডাউনলোড</button>
+            )}
             {isAdmin ? (
               <div className="profile-pill"><img className="avatar mini" src={creatorPhoto} alt="MD AJMUL HASSAN" /><div><strong>MD AJMUL HASSAN</strong><span>অ্যাডমিন / ক্রিয়েটর</span></div><ChevronDown size={16} /></div>
             ) : (

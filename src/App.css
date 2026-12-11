@@ -23,6 +23,7 @@ main { grid-column: 2; min-width: 0; }
 .profile-pill strong { font-size: 13px; }
 .profile-pill span { font-size: 10px; color: #929d96; }
 .login-button { border: 1px solid #cbd9cf; background: #fff; color: var(--green); border-radius: 8px; height: 40px; padding: 0 14px; font-weight: 700; }
+.install-button { display: inline-flex; align-items: center; gap: 6px; }
 .menu-button { display: none; }
 .content { padding: 28px 34px 50px; max-width: 1500px; margin: 0 auto; }
 .page-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
