@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">সারুলিয়া মধ্যপাড়া সামাজিক যুব সংগঠন</string>
+    <string name="title_activity_main">সারুলিয়া মধ্যপাড়া সামাজিক যুব সংগঠন</string>
+    <string name="package_name">com.sarulia.midpara</string>
+    <string name="custom_url_scheme">com.sarulia.midpara</string>
+</resources>
